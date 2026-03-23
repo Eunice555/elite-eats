@@ -1,0 +1,130 @@
+.section {
+  padding: var(--section-padding-y) var(--container-padding);
+  background: var(--color-bg);
+}
+
+.section:not(.revealed) .heading,
+.section:not(.revealed) .subhead,
+.section:not(.revealed) .feature {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+}
+
+.section.revealed .heading {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.section.revealed .subhead {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.08s;
+}
+
+.section.revealed .feature {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.container {
+  max-width: var(--container-max);
+  margin-inline: auto;
+}
+
+.heading {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  color: var(--color-text);
+  margin-bottom: var(--space-md);
+  text-align: center;
+}
+
+.subhead {
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  color: var(--color-text-muted);
+  text-align: center;
+  max-width: 42ch;
+  margin-inline: auto;
+  margin-bottom: var(--space-4xl);
+}
+
+.featureList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4xl);
+}
+
+.feature {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3xl);
+  align-items: center;
+}
+
+.featureAlt {
+  direction: rtl;
+}
+
+.featureAlt > * {
+  direction: ltr;
+}
+
+.featureImageWrap {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  transition: box-shadow var(--duration-normal) var(--ease-out),
+    transform var(--duration-normal) var(--ease-out);
+}
+
+.feature:hover .featureImageWrap {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-8px);
+}
+
+.featureImage {
+  object-fit: cover;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.feature:hover .featureImage {
+  transform: scale(1.05);
+}
+
+.featureContent {
+  padding: var(--space-lg) 0;
+}
+
+.featureTitle {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+  color: var(--color-text);
+  margin-bottom: var(--space-md);
+}
+
+.featureBody {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+  max-width: 42ch;
+}
+
+@media (max-width: 768px) {
+  .feature,
+  .featureAlt {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+    direction: ltr;
+  }
+
+  .featureImageWrap {
+    aspect-ratio: 16 / 10;
+  }
+}

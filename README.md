@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Elite Eats
 
-## Getting Started
+A single-page landing page for Elite Eats, a restaurant brand. Built with Next.js 15 (App Router), TypeScript, and CSS Modules. The page is designed to convert visitors into customers by encouraging table reservations and menu exploration.
 
-First, run the development server:
+## Prerequisites
+
+- Node.js 18.17 or later
+
+## Installation
+
+```bash
+npm install
+```
+
+## Development
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Production Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+```
 
-## Learn More
+The project is configured with `output: "export"` in `next.config.ts`, which generates a fully static site in the `out/` folder. You can deploy this folder to any static host (Vercel, Netlify, GitHub Pages, etc.).
 
-To learn more about Next.js, take a look at the following resources:
+## Project Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+elite-eats/
+├── app/
+│   ├── layout.tsx          Root layout, fonts, metadata
+│   ├── page.tsx            Landing page composition
+│   ├── globals.css         Design tokens, reset, keyframes
+│   └── page.module.css     Page-level styles
+├── components/
+│   ├── Navbar/             Sticky nav with anchor links, mobile menu
+│   ├── Hero/               Hero with video background
+│   ├── TrustedBy/          Logos bar with marquee
+│   ├── Features/           Alternating image-text feature blocks
+│   ├── Showcase/           Large visual section
+│   ├── Stats/              Animated counters
+│   ├── FinalCTA/           Conversion section
+│   ├── Footer/             Minimal footer
+│   ├── ScrollToTop/        Scroll-to-top button
+│   ├── WhatsAppButton/     Fixed WhatsApp chat button
+│   └── MobileCTA/          Floating CTA bar on mobile
+├── hooks/
+│   └── useScrollReveal.ts   IntersectionObserver for scroll animations
+└── public/
+    └── images/
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Sections
 
-## Deploy on Vercel
+1. **Navbar** - Logo, anchor links (Features, Showcase, Stats, Reserve), primary CTA, hamburger on mobile
+2. **Hero** - Value proposition, supporting copy, dual CTAs, looping video background
+3. **Trusted By** - Marquee of publication logos
+4. **Features** - Three alternating blocks: Fresh ingredients, Artisan cooking, Warm atmosphere
+5. **Showcase** - Full-width dish image with accent
+6. **Stats** - Animated counters (diners, years, recommendation, menu items)
+7. **Final CTA** - Reserve table and call-to-action
+8. **Footer** - Brand, links, social icons, copyright
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Credits
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Fonts**: [Outfit](https://fonts.google.com/specimen/Outfit), [DM Sans](https://fonts.google.com/specimen/DM+Sans) via next/font/google
+- **Images**: Placeholder images from [Unsplash](https://unsplash.com)
+- **Video**: Placeholder from [Pexels](https://pexels.com)

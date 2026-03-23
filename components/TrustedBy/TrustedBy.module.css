@@ -1,0 +1,78 @@
+.section {
+  padding: var(--section-padding-y-sm) var(--container-padding);
+  background: var(--color-bg-alt);
+}
+
+.section:not(.revealed) .container {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+}
+
+.section.revealed .container {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.container {
+  max-width: var(--container-max);
+  margin-inline: auto;
+}
+
+.label {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  text-align: center;
+  margin-bottom: var(--space-xl);
+}
+
+.logoWrap {
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 15%,
+    black 85%,
+    transparent
+  );
+}
+
+.marquee {
+  display: flex;
+  gap: var(--space-3xl);
+  animation: marquee 25s linear infinite;
+  width: max-content;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+    gap: var(--space-2xl);
+  }
+}
+
+.logoItem {
+  flex-shrink: 0;
+}
+
+.logoText {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.25rem;
+  color: var(--color-text-muted);
+  filter: grayscale(0.6);
+  transition: color var(--duration-normal) var(--ease-out),
+    filter var(--duration-normal) var(--ease-out);
+}
+
+.logoItem:hover .logoText {
+  color: var(--color-text);
+  filter: grayscale(0);
+}

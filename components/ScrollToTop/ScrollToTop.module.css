@@ -1,0 +1,57 @@
+.button {
+  position: fixed;
+  bottom: calc(80px + var(--space-lg));
+  right: var(--space-xl);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: var(--color-accent);
+  color: var(--color-white);
+  border: none;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  animation: fadeInUp 0.4s var(--ease-out);
+  transition: background var(--duration-normal) var(--ease-out),
+    transform var(--duration-normal) var(--ease-out),
+    box-shadow var(--duration-normal) var(--ease-out);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    animation: none;
+  }
+}
+
+.button:hover,
+.button:focus-visible {
+  background: var(--color-accent-hover);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  outline: none;
+}
+
+.button:active {
+  transform: translateY(-2px);
+}
+
+/* Above WhatsApp button on desktop; on mobile WhatsApp is bottom-right */
+@media (max-width: 768px) {
+  .button {
+    bottom: calc(100px + var(--space-md));
+  }
+}
